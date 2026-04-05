@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Product Catalog v1</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #a18cd1, #fbc2eb);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Card */
+.container {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    width: 320px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    color: #333;
+}
+
+/* Heading */
+h1 {
+    margin-bottom: 20px;
+    font-weight: 600;
+    color: #6a4c93;
+}
+
+/* Input */
+input {
+    width: 85%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    margin-bottom: 15px;
+}
+
+/* Button */
+button {
+    padding: 12px 25px;
+    background: linear-gradient(to right, #6a11cb, #2575fc);
+    border: none;
+    color: white;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+/* Small text */
+.note {
+    font-size: 12px;
+    color: #777;
+    margin-top: 10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🛒 Product Catalog</h1>
+
+    <input type="text" id="name" placeholder="Enter product name">
+    <br>
+    <button onclick="addProduct()">Add Product</button>
+
+    <div class="note">v1 – Add Products</div>
+</div>
+
+<script>
+let products = [];
+
+function addProduct() {
+    let name = document.getElementById("name").value;
+
+    if(name === "") {
+        alert("⚠ Please enter product name");
+        return;
+    }
+
+    products.push(name);
+    alert("✅ Product added!");
+}
+</script>
+
+</body>
+</html>
