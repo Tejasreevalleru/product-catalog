@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Product Catalog</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(135deg, #d88ca1, #a88bc9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+.container {
+    background: #f5f5f5;
+    padding: 30px;
+    border-radius: 15px;
+    width: 350px;
+    text-align: center;
+    box-shadow: 0px 10px 20px rgba(0,0,0,0.2);
+}
+h2 {
+    color: #6a0dad;
+}
+input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 2px solid black;
+}
+button {
+    width: 95%;
+    padding: 10px;
+    background: linear-gradient(to right, #ff758c, #6a0dad);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+.card {
+    background: #ddd;
+    padding: 10px;
+    margin: 8px;
+    border-radius: 8px;
+}
+</style>
+
+</head>
+
+<body>
+<div class="container">
+    <h2>Product Catalog</h2>
+
+    <form method="POST">
+        <input type="text" name="name" placeholder="Enter Product Name" required>
+        <button type="submit">Add Product</button>
+    </form>
+
+    <h3>Products</h3>
+    {% for p in products %}
+        <div class="card">{{ p.name }}</div>
+    {% endfor %}
+
+</div>
+</body>
+</html>
